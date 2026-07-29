@@ -12,4 +12,6 @@ coverage/
 .DS_Store
 web-fullstack-starter/
 web3-fullstack-starter/
+.vercel
+.env*
 !.env.example

@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+.vercel
+**/target
+coverage
+*.log
+.env
+.env.*

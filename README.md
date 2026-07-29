@@ -106,10 +106,10 @@ contract, and prints both environment variables required by the frontend.
 Import this repository into Vercel, configure the three public environment
 variables from `.env.example`, and deploy the `main` branch.
 
-- Live app: **Pending new Splitzy deployment**
-- Split bill contract: **Pending deployment**
-- Receipt registry contract: **Pending deployment**
-- Demonstration transaction: **Pending deployment**
+- Live app: [https://splitzy-lake.vercel.app](https://splitzy-lake.vercel.app)
+- Split bill contract: [CCR6ZOBWEJCHVTQLMPPSSX5LEJP3CVDVABS2YBCEDHRHOWLTP7GJPBOU](https://stellar.expert/explorer/testnet/contract/CCR6ZOBWEJCHVTQLMPPSSX5LEJP3CVDVABS2YBCEDHRHOWLTP7GJPBOU)
+- Receipt registry contract: [CBZRFM74GSP2WGJ7ELZPOHQWZVHIRUGULXBPO6YU4GYWE6WOU4FYN4ZI](https://stellar.expert/explorer/testnet/contract/CBZRFM74GSP2WGJ7ELZPOHQWZVHIRUGULXBPO6YU4GYWE6WOU4FYN4ZI)
+- Demonstration transaction: [9b0a174967ca7e1c514354f24023696065bf48ec87f52d73dfda52c4ba9ff290](https://stellar.expert/explorer/testnet/tx/9b0a174967ca7e1c514354f24023696065bf48ec87f52d73dfda52c4ba9ff290)
 
 ## Previous Compatible Testnet Contract
 
@@ -147,3 +147,4 @@ Add these after the new contracts and Vercel project are deployed:
 ## License
 
 Add a license before accepting outside contributions.
+
