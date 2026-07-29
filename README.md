@@ -141,7 +141,7 @@ successfully invokes settle_and_record, settles a 5,000-unit bill shared equally
 between two participants, and records the settlement through the receipt-registry
 contract.
 
-- Demo video: **Pending recording**
+- Demo video: [Watch the 1-2 minute Splitzy demonstration](https://drive.google.com/file/d/1zZP20Y-f0-Kf5ANAxg4wMnA0mkgbf4Uq/view?usp=sharing)
 
 ## Security Notes
 
