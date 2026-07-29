@@ -171,7 +171,7 @@ export default function HomePage() {
     !selectedBill.settled &&
     selectedBillParticipants.length > 0 &&
     selectedBillParticipants.every((participant) => toBigInt(participant.paid) >= toBigInt(participant.share)) &&
-    selectedBillPaid >= selectedBillTotal;
+    selectedBillPaid === selectedBillTotal;
 
   const replaceBill = (nextBill: BillSnapshot) => {
     setBills((currentBills) => currentBills.map((bill) => (bill.billId === nextBill.billId ? nextBill : bill)));
@@ -379,32 +379,33 @@ export default function HomePage() {
         throw new Error('That participant is already added to this bill.');
       }
 
-      const nextParticipantCount = selectedBill.participantCount + 1;
-      const share = toBigInt(selectedBill.total) / BigInt(nextParticipantCount);
-
-      if (share <= 0n) {
-        throw new Error('Bill total is too small for that many participants.');
+      if (toBigInt(selectedBill.paidTotal) !== 0n) {
+        throw new Error('Participants cannot be added after a payment has been made.');
       }
 
+      const nextParticipantCount = selectedBill.participantCount + 1;
+      const total = toBigInt(selectedBill.total);
+      const base = total / BigInt(nextParticipantCount);
+      const remainder = total % BigInt(nextParticipantCount);
       const transaction = await addParticipantOnChain(
         walletAddress,
         BigInt(selectedBill.billId),
         trimmedParticipantAddress,
-        share
+        total
       );
 
+      const rebalancedParticipants = [
+        ...selectedBill.participants,
+        { address: trimmedParticipantAddress, share: '0', paid: '0' },
+      ].map((participant, index) => ({
+        ...participant,
+        share: (base + (BigInt(index) < remainder ? 1n : 0n)).toString(),
+      }));
       const nextBill: BillSnapshot = {
         ...selectedBill,
         participantCount: nextParticipantCount,
         lastTxHash: transaction.hash,
-        participants: [
-          ...selectedBill.participants,
-          {
-            address: trimmedParticipantAddress,
-            share: share.toString(),
-            paid: '0',
-          },
-        ],
+        participants: rebalancedParticipants,
         history: [
           ...selectedBill.history,
           { action: 'Add Participant', hash: transaction.hash, createdAt: Date.now() },
@@ -737,7 +738,7 @@ export default function HomePage() {
                     <p className="mt-2 text-2xl font-semibold">{participantCount}</p>
                   </div>
                   <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
-                    <p className="text-sm text-slate-400">Per-person share</p>
+                    <p className="text-sm text-slate-400">Base share</p>
                     <p className="mt-2 text-2xl font-semibold">{participantCount > 0 ? formatAmount(currentShare) : '0'}</p>
                   </div>
                 </div>
@@ -746,7 +747,7 @@ export default function HomePage() {
                   <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-5">
                     <h3 className="text-lg font-semibold">Add Participants</h3>
                     <p className="mt-2 text-sm leading-6 text-slate-400">
-                      This contract stores a fixed share per participant, so the UI calculates the equal split automatically when a new participant joins.
+                      The contract recalculates every share when a participant joins, assigning any remainder to the earliest participants.
                     </p>
                     <div className="mt-4 space-y-4">
                       <label className="block space-y-2 text-sm">
@@ -760,7 +761,7 @@ export default function HomePage() {
                       </label>
                       <button
                         onClick={handleAddParticipant}
-                        disabled={loading || !connectedIsOwner}
+                        disabled={loading || !connectedIsOwner || selectedBillPaid !== 0n}
                         className="w-full rounded-2xl border border-cyan-400/30 bg-cyan-400/10 px-4 py-3 font-medium text-cyan-100 transition hover:bg-cyan-400/15 disabled:cursor-not-allowed disabled:opacity-60"
                       >
                         Add Participant
