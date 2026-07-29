@@ -125,7 +125,8 @@ The new inter-contract receipt flow requires deploying the updated contract pair
 
 ### CI/CD pipeline
 
-![Successful Splitzy GitHub Actions workflow](docs/screenshots/github-actions.png)
+<img width="1877" height="833" alt="Screenshot 2026-07-29 184658" src="https://github.com/user-attachments/assets/1766de16-5c45-4895-971d-cf01fd863412" />
+
 
 ### Automated tests
 
