@@ -107,9 +107,9 @@ Import this repository into Vercel, configure the three public environment
 variables from `.env.example`, and deploy the `main` branch.
 
 - Live app: [https://splitzy-lake.vercel.app](https://splitzy-lake.vercel.app)
-- Split bill contract: [CCR6ZOBWEJCHVTQLMPPSSX5LEJP3CVDVABS2YBCEDHRHOWLTP7GJPBOU](https://stellar.expert/explorer/testnet/contract/CCR6ZOBWEJCHVTQLMPPSSX5LEJP3CVDVABS2YBCEDHRHOWLTP7GJPBOU)
-- Receipt registry contract: [CBZRFM74GSP2WGJ7ELZPOHQWZVHIRUGULXBPO6YU4GYWE6WOU4FYN4ZI](https://stellar.expert/explorer/testnet/contract/CBZRFM74GSP2WGJ7ELZPOHQWZVHIRUGULXBPO6YU4GYWE6WOU4FYN4ZI)
-- Demonstration transaction: [9b0a174967ca7e1c514354f24023696065bf48ec87f52d73dfda52c4ba9ff290](https://stellar.expert/explorer/testnet/tx/9b0a174967ca7e1c514354f24023696065bf48ec87f52d73dfda52c4ba9ff290)
+- Split bill contract: [CC6H6NPLLM6NMXTK6YOB2BD2Z5XP6DPRN54PUTXQYSK2DTHPYSF2YR77](https://stellar.expert/explorer/testnet/contract/CC6H6NPLLM6NMXTK6YOB2BD2Z5XP6DPRN54PUTXQYSK2DTHPYSF2YR77)
+- Receipt registry contract: [CBB4PXQFCNVNOPUVX346Y6MRWVHQJAVVKYRRVLOSGOY7BAAOAIDQVNAI](https://stellar.expert/explorer/testnet/contract/CBB4PXQFCNVNOPUVX346Y6MRWVHQJAVVKYRRVLOSGOY7BAAOAIDQVNAI)
+- Demonstration transaction: [2313450c58d69c083cad8303ea72e3957a793e91ff3d035b3576ceb52973a8f5](https://stellar.expert/explorer/testnet/tx/2313450c58d69c083cad8303ea72e3957a793e91ff3d035b3576ceb52973a8f5)
 
 ## Previous Compatible Testnet Contract
 
@@ -119,14 +119,28 @@ The new inter-contract receipt flow requires deploying the updated contract pair
 
 ## Submission Evidence
 
-Add these after the new contracts and Vercel project are deployed:
+### Mobile-responsive interface
 
-- Mobile-responsive Splitzy screenshot
-- Successful GitHub Actions screenshot
-- Test output showing at least three passing tests
-- New contract IDs and Stellar Expert links
-- New contract-interaction transaction hash
-- One-to-two-minute demo video
+![Splitzy mobile-responsive interface](docs/screenshots/mobile-responsive.png)
+
+### CI/CD pipeline
+
+![Successful Splitzy GitHub Actions workflow](docs/screenshots/github-actions.png)
+
+### Automated tests
+
+![Splitzy frontend tests showing six passing tests](docs/screenshots/tests-passing.png)
+
+### Successful settlement and inter-contract communication
+
+![Successful Stellar Testnet settle-and-record transaction](docs/screenshots/successful-transaction.png)
+
+The [demonstration transaction](https://stellar.expert/explorer/testnet/tx/2313450c58d69c083cad8303ea72e3957a793e91ff3d035b3576ceb52973a8f5)
+successfully invokes settle_and_record, settles a 5,000-unit bill shared equally
+between two participants, and records the settlement through the receipt-registry
+contract.
+
+- Demo video: **Pending recording**
 
 ## Security Notes
 
@@ -147,4 +161,3 @@ Add these after the new contracts and Vercel project are deployed:
 ## License
 
 Add a license before accepting outside contributions.
-
