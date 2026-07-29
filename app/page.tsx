@@ -81,6 +81,10 @@ function formatHash(hash: string) {
   return hash.length > 16 ? `${hash.slice(0, 8)}…${hash.slice(-8)}` : hash;
 }
 
+function stellarExpertTransactionUrl(hash: string) {
+  return `https://stellar.expert/explorer/testnet/tx/${encodeURIComponent(hash)}`;
+}
+
 function statusPillClass(isActive: boolean, isSettled: boolean) {
   if (isSettled) {
     return 'bg-emerald-500/15 text-emerald-200 border-emerald-500/30';
@@ -706,9 +710,15 @@ export default function HomePage() {
                       {selectedBill.settled ? 'Settled' : 'Open'}
                     </span>
                     {selectedBill.createTxHash ? (
-                      <span className="rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs text-slate-300">
-                        Create tx {formatHash(selectedBill.createTxHash)}
-                      </span>
+                      <a
+                        href={stellarExpertTransactionUrl(selectedBill.createTxHash)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs text-slate-300 transition hover:border-cyan-400 hover:text-cyan-200"
+                        aria-label="View create transaction on Stellar Expert"
+                      >
+                        Create tx {formatHash(selectedBill.createTxHash)} ↗
+                      </a>
                     ) : null}
                   </div>
                 </div>
@@ -847,9 +857,18 @@ export default function HomePage() {
                       </div>
                       <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
                         <p className="text-sm text-slate-400">Last transaction</p>
-                        <p className="mt-2 break-all text-sm text-slate-100">
-                          {selectedBill.lastTxHash ? formatHash(selectedBill.lastTxHash) : 'Waiting for activity'}
-                        </p>
+                        {selectedBill.lastTxHash ? (
+                          <a
+                            href={stellarExpertTransactionUrl(selectedBill.lastTxHash)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-2 inline-flex break-all text-sm text-cyan-200 hover:text-cyan-100"
+                          >
+                            {formatHash(selectedBill.lastTxHash)} ↗
+                          </a>
+                        ) : (
+                          <p className="mt-2 text-sm text-slate-100">Waiting for activity</p>
+                        )}
                       </div>
                     </div>
 
@@ -879,7 +898,15 @@ export default function HomePage() {
                             <div key={`${entry.action}-${entry.hash}-${entry.createdAt}`} className="rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-sm">
                               <div className="flex items-start justify-between gap-3">
                                 <span className="font-medium text-slate-100">{entry.action}</span>
-                                <span className="ml-3 break-all text-right text-slate-400">{entry.hash}</span>
+                                <a
+                                  href={stellarExpertTransactionUrl(entry.hash)}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="ml-3 break-all text-right text-cyan-300 hover:text-cyan-200"
+                                  aria-label={`View ${entry.action} transaction on Stellar Expert`}
+                                >
+                                  {entry.hash} ↗
+                                </a>
                               </div>
                             </div>
                           ))
@@ -900,10 +927,17 @@ export default function HomePage() {
                           <p className="text-sm text-slate-400">Waiting for new Soroban events.</p>
                         ) : (
                           liveEvents.map((event) => (
-                            <div key={event.id} className="flex items-center justify-between gap-3 rounded-xl bg-slate-950/70 px-3 py-2 text-xs">
+                            <a
+                              key={event.id}
+                              href={stellarExpertTransactionUrl(event.txHash)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex items-center justify-between gap-3 rounded-xl bg-slate-950/70 px-3 py-2 text-xs transition hover:bg-slate-900"
+                              aria-label={`View ${event.name} event transaction on Stellar Expert`}
+                            >
                               <span className="font-medium text-violet-200">{event.name}</span>
-                              <span className="text-slate-500">Ledger {event.ledger}</span>
-                            </div>
+                              <span className="text-slate-500">Ledger {event.ledger} ↗</span>
+                            </a>
                           ))
                         )}
                       </div>

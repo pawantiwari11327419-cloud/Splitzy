@@ -145,5 +145,13 @@ describe('HomePage', () => {
     expect(within(historyPanel).getByText(/add-hash/i)).toBeInTheDocument();
     expect(within(historyPanel).getByText(/pay-hash/i)).toBeInTheDocument();
     expect(within(historyPanel).getByText(/settle-hash/i)).toBeInTheDocument();
+    expect(
+      within(historyPanel).getByRole('link', {
+        name: /view settle bill transaction on stellar expert/i,
+      })
+    ).toHaveAttribute(
+      'href',
+      'https://stellar.expert/explorer/testnet/tx/settle-hash'
+    );
   });
 });
